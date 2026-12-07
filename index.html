@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Salud — Plataforma Integral de Bienestar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Banner Superior Compartido -->
+  <header class="top-banner">
+    <div class="banner-container">
+      <div class="brand-area">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M2 12h20"/>
+          </svg>
+        </div>
+        <span class="brand-name">CONECTA SALUD</span>
+      </div>
+
+      <div class="user-greeting">
+        <span class="greeting-badge">HOLA JAIME</span>
+      </div>
+
+      <nav class="main-nav" aria-label="Segmentos de usuario">
+        <button class="nav-btn active" data-target="general" aria-pressed="true">GENERAL</button>
+        <button class="nav-btn" data-target="bienestar" aria-pressed="false">BIENESTAR</button>
+        <button class="nav-btn" data-target="familia" aria-pressed="false">FAMILIA</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal (60% #1883e2 en fondo/estructura, 30% #FFFFFF en tarjetas, 10% #26d5b8 en acentos) -->
+  <main class="app-shell">
+    
+    <!-- =========================================================
+         PANTALLA 1: GENERAL CON POCO TIEMPO
+         ========================================================= -->
+    <section id="view-general" class="screen-view active" aria-labelledby="title-general">
+      <div class="screen-context-bar">
+        <h1 id="title-general" class="sr-only">Vista General — Gestión Rápida</h1>
+        <span class="context-pill">Modo Rápido • Agenda y Citas</span>
+      </div>
+
+      <div class="general-grid">
+        <!-- Columna Izquierda -->
+        <div class="general-left">
+          <!-- Buscador / Comando rápido por voz: Citas odontólogo -->
+          <div class="card quick-search-card">
+            <label for="quick-appointment-input" class="sr-only">Buscar o dictar cita</label>
+            <input 
+              type="text" 
+              id="quick-appointment-input" 
+              class="quick-input" 
+              value="Citas odontologo" 
+              placeholder="Ej. Citas odontólogo..."
+            />
+            <button type="button" id="mic-btn" class="mic-button" title="Dictar cita por voz" aria-label="Activar micrófono para agendar">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="22"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Tarjeta Recordatorio: CITA OTORRINO -->
+          <article class="card reminder-card" id="otorrino-card">
+            <div class="card-header-row">
+              <h2 class="card-title-lg">CITA OTORRINO</h2>
+              <span class="badge-tag">RECORDATORIO</span>
+            </div>
+
+            <div class="reminder-body">
+              <p class="reminder-time-text" id="otorrino-time-display">- Su cita es a las <strong>11:00 am</strong></p>
+              <p class="reminder-subtext">Clínica Central • Piso 3, Consultorio 304</p>
+            </div>
+
+            <div class="card-actions-row">
+              <button type="button" class="btn btn-outline" id="btn-modificar-cita">MODIFICAR</button>
+              <button type="button" class="btn btn-accent" id="btn-aceptar-cita">ACEPTAR</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Columna Derecha: Calendario -->
+        <aside class="card calendar-card" aria-label="Calendario del día">
+          <div class="calendar-header">
+            <h2 class="card-title-md">Calendario</h2>
+            <span class="calendar-date">Hoy</span>
+          </div>
+
+          <ul class="calendar-list" id="calendar-events-list">
+            <li class="calendar-item">
+              <span class="cal-bullet"></span>
+              <div class="cal-info">
+                <span class="cal-event-name">Cita Otorrino</span>
+                <span class="cal-event-time" id="cal-otorrino-time">11:00 am</span>
+              </div>
+            </li>
+            <li class="calendar-item">
+              <span class="cal-bullet secondary"></span>
+              <div class="cal-info">
+                <span class="cal-event-name">Reunión Laboral</span>
+                <span class="cal-event-time">12:00 pm</span>
+              </div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- Botón Flotante Inferior Central: IA SALUD -->
+      <div class="ia-salud-wrapper">
+        <button type="button" class="ia-salud-btn" id="btn-ia-salud" aria-label="Asistente IA Salud">
+          <span class="ia-label-left">IA</span>
+          <span class="ia-circle-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/>
+              <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/>
+              <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/>
+              <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+            </svg>
+          </span>
+          <span class="ia-label-right">SALUD</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 2: BIENESTAR
+         ========================================================= -->
+    <section id="view-bienestar" class="screen-view" aria-labelledby="title-bienestar">
+      <!-- Encabezado de Sección + Recomendación Personalizada -->
+      <div class="bienestar-top-row">
+        <h1 id="title-bienestar" class="hero-question">¿QUÉ PLAN DE BIENESTAR HAY PARA HOY?</h1>
+
+        <div class="card recommendation-banner">
+          <div class="rec-info">
+            <span class="rec-eyebrow">RECOMENDACIÓN PERSONALIZADA</span>
+            <p class="rec-desc">Rutinas preventivas y seguimiento activo</p>
+          </div>
+          <button type="button" class="btn btn-accent btn-arrow" id="btn-conoce-plan">
+            <span>Conoce un plan para ti</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dos Columnas Principales: HÁBITOS y RECORDATORIO HÁBITO -->
+      <div class="bienestar-grid">
+        <!-- Tarjeta Izquierda: HÁBITOS -->
+        <article class="card habits-form-card">
+          <div class="card-header-border">
+            <h2 class="card-title-md">HÁBITOS</h2>
+          </div>
+
+          <form id="habit-generator-form" class="habit-form">
+            <div class="form-group">
+              <label for="habit-goal">¿Qué deseas obtener?</label>
+              <input 
+                type="text" 
+                id="habit-goal" 
+                class="underlined-input" 
+                placeholder="Ej. Mejorar resistencia física y energía" 
+                required 
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="habit-timeframe">¿En cuánto tiempo deseas lograrlo?</label>
+              <input 
+                type="text" 
+                id="habit-timeframe" 
+                class="underlined-input" 
+                placeholder="Ej. 4 semanas" 
+                required 
+              />
+            </div>
+
+            <div class="form-footer-center">
+              <button type="submit" class="btn btn-accent btn-wide">GENERAR</button>
+            </div>
+          </form>
+        </article>
+
+        <!-- Tarjeta Derecha: RECORDATORIO HÁBITO -->
+        <article class="card habit-reminder-card">
+          <div class="card-header-border">
+            <h2 class="card-title-md">RECORDATORIO HÁBITO</h2>
+          </div>
+
+          <div class="habit-reminder-content">
+            <p class="habit-message" id="habit-reminder-msg">
+              Mañana empezamos con el cambio físico
+            </p>
+
+            <div class="habit-visual-row">
+              <div class="fitness-icon-box" aria-hidden="true">
+                <!-- Icono Mancuerna / Actividad Física -->
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6.5 6.5h11"/>
+                  <path d="M6.5 17.5h11"/>
+                  <path d="M3 10v4"/>
+                  <path d="M6 8v8"/>
+                  <path d="M18 8v8"/>
+                  <path d="M21 10v4"/>
+                  <line x1="6" y1="12" x2="18" y2="12"/>
+                </svg>
+              </div>
+              <span class="habit-time-pill" id="habit-reminder-time">- 04:00 pm</span>
+            </div>
+          </div>
+
+          <div class="card-actions-row">
+            <button type="button" class="btn btn-outline" id="btn-aplazar-habito">NO, APLÁZALO</button>
+            <button type="button" class="btn btn-accent" id="btn-recordar-habito">SÍ, RECUÉRDAMELO</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 3: FAMILIA
+         ========================================================= -->
+    <section id="view-familia" class="screen-view" aria-labelledby="title-familia">
+      <div class="familia-header">
+        <h1 id="title-familia" class="hero-question">LA FAMILIA ES LO PRIMERO</h1>
+      </div>
+
+      <div class="familia-grid">
+        <!-- Tarjeta 1: MANOLO - HIJO -->
+        <article class="card family-member-card">
+          <header class="family-card-header">
+            <div class="member-avatar">M</div>
+            <h2 class="member-title">MANOLO - HIJO</h2>
+          </header>
+          <div class="family-card-body">
+            <p class="family-appointment">- Cita odontólogo</p>
+            <span class="family-status">Control preventivo semestral</span>
+          </div>
+          <footer class="family-card-footer">
+            <span class="day-badge">Sáb</span>
+            <span class="time-text">01:00 pm</span>
+          </footer>
+        </article>
+
+        <!-- Tarjeta 2: SOFÍA - HIJA -->
+        <article class="card family-member-card">
+          <header class="family-card-header">
+            <div class="member-avatar">S</div>
+            <h2 class="member-title">SOFÍA - HIJA</h2>
+          </header>
+          <div class="family-card-body">
+            <p class="family-appointment">- Cita otorrino</p>
+            <span class="family-status">Evaluación especializada</span>
+          </div>
+          <footer class="family-card-footer">
+            <span class="day-badge">Vie</span>
+            <span class="time-text">11:00 am</span>
+          </footer>
+        </article>
+
+        <!-- Tarjeta 3: ANA - ESPOSA -->
+        <article class="card family-member-card">
+          <header class="family-card-header">
+            <div class="member-avatar">A</div>
+            <h2 class="member-title">ANA - ESPOSA</h2>
+          </header>
+          <div class="family-card-body">
+            <p class="family-appointment">- Cita medicina general</p>
+            <span class="family-status">Chequeo integral anual</span>
+          </div>
+          <footer class="family-card-footer">
+            <span class="day-badge">Jue</span>
+            <span class="time-text">03:00 pm</span>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Ligero para Modificar Cita / Asistente IA -->
+  <div id="app-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Asistente Conecta Salud</h3>
+        <button type="button" class="modal-close" id="close-modal-btn" aria-label="Cerrar ventana">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Notificación Toast -->
+  <div id="toast-notification" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
